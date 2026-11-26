@@ -1,523 +1,244 @@
-
 --[[
-========================================================
-  ROBLOX-HAX
-  99 NIGHTS INTERFACE
-  Version 4.0 | Purple Edition
+██╗   ██╗ ██████╗ ██╗██████╗ ██╗    ██╗ █████╗ ██████╗ ███████╗
+██║   ██║██╔═══██╗██║██╔══██╗██║    ██║██╔══██╗██╔══██╗██╔════╝
+██║   ██║██║   ██║██║██║  ██║██║ █╗ ██║███████║██████╔╝█████╗  
+╚██╗ ██╔╝██║   ██║██║██║  ██║██║███╗██║██╔══██║██╔═══╝ ██╔══╝  
+ ╚████╔╝ ╚██████╔╝██║██████╔╝╚███╔███╔╝██║  ██║██║     ███████╗
+  ╚═══╝   ╚═════╝ ╚═╝╚═════╝  ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝     ╚══════╝
 
-  Native Roblox Luau
-  Intended for Roblox Studio experiences you own.
+                🚀 VOIDWARE — Loader 🚀
+----------------------------------------------------------------------------
+  IMPORTANT:
+  You must copy and use the FULL script below. Do NOT press on the link.:
 
-  Place in StarterPlayerScripts as a LocalScript.
-========================================================
+  loadstring(game:HttpGet("https://raw.githubusercontent.com/VapeVoidware/VW-Add/main/loader.lua", true))()
+
+----------------------------------------------------------------------------
+  For support head over to discord.gg/voidware
+----------------------------------------------------------------------------
 ]]
-
-local Players = game:GetService("Players")
-local UIS = game:GetService("UserInputService")
-local TweenService = game:GetService("TweenService")
-
-local Player = Players.LocalPlayer
-local PlayerGui = Player:WaitForChild("PlayerGui")
-
---======================================================
--- BRAND CONFIG
---======================================================
-
-local BRAND = {
-    Name = "ROBLOX-HAX",
-    Subtitle = "99 NIGHTS IN THE FOREST",
-    Version = "4.0"
+repeat
+	task.wait()
+until game:IsLoaded()
+local meta = {
+	[2619619496] = {
+		title = "Bedwars",
+		dev = "vwdev/vwrw.lua",
+		script = "https://raw.githubusercontent.com/VapeVoidware/VWRewrite/" .. (shared.CustomCommit and tostring(
+			shared.CustomCommit
+		) or "main") .. "/NewMainScript.lua",
+	},
+	[7008097940] = {
+		no = true,
+		title = "Ink Game",
+		dev = "vwdev/inkgame.lua",
+		script = "https://raw.githubusercontent.com/VapeVoidware/VW-Add/" .. (shared.CustomCommit and tostring(
+			shared.CustomCommit
+		) or "main") .. "/inkgame.lua",
+	},
+	[6331902150] = {
+		title = "Forsaken",
+		dev = "vwdev/forsaken.lua",
+		script = "https://raw.githubusercontent.com/VapeVoidware/VW-Add/" .. (shared.CustomCommit and tostring(
+			shared.CustomCommit
+		) or "main") .. "/forsaken.lua",
+	},
+	[7326934954] = {
+		title = "99 Nights In The Forest",
+		dev = "vwdev/nightsintheforest.lua",
+		script = "https://raw.githubusercontent.com/VapeVoidware/VW-Add/" .. (shared.CustomCommit and tostring(
+			shared.CustomCommit
+		) or "main") .. "/nightsintheforest.lua",
+	}
 }
-
-local Theme = {
-    Background = Color3.fromRGB(10, 8, 16),
-    Surface = Color3.fromRGB(19, 15, 29),
-    Surface2 = Color3.fromRGB(28, 21, 42),
-    Border = Color3.fromRGB(57, 39, 82),
-
-    Purple = Color3.fromRGB(153, 83, 255),
-    PurpleDark = Color3.fromRGB(101, 48, 180),
-    PurpleGlow = Color3.fromRGB(190, 130, 255),
-
-    White = Color3.fromRGB(245, 240, 255),
-    Muted = Color3.fromRGB(153, 142, 170),
-
-    Green = Color3.fromRGB(76, 220, 150),
-    Red = Color3.fromRGB(245, 91, 112)
+local data = meta[game.GameId]
+pcall(function()
+	shared.ACTIVE_LOADER:Destroy()
+end)
+local timedFunction = function(call, timeout, resFunction, ...)
+	local suc, err
+	local args = {}
+	if call ~= nil and call == true then
+		call = timeout
+		timeout = 5
+		args = { resFunction, ... }
+	end
+	task.spawn(function()
+		suc, err = pcall(function()
+			return call(unpack(args))
+		end)
+	end)
+	timeout = timeout or 5
+	local start = tick()
+	repeat
+		task.wait()
+	until suc ~= nil or tick() - start >= timeout
+	if suc == nil then
+		suc = false
+		err = "TIMEOUT_EXCEEDED"
+	end
+	if not suc then
+		warn(debug.traceback(err))
+	end
+	if resFunction ~= nil and type(resFunction) == "function" then
+		return resFunction(suc, err)
+	end
+	return suc, err
+end
+local __def_table = setmetatable({}, {
+	__index = function(self)
+		return self
+	end,
+	__call = function(self)
+		return self
+	end,
+	__newindex = function(self)
+		return self
+	end,
+})
+local loaderFile
+if data ~= nil and data.no then
+	loaderFile = __def_table
+end
+loaderFile = loaderFile
+	or timedFunction(
+		function()
+			local data = game:HttpGet(
+				"https://raw.githubusercontent.com/VapeVoidware/VWExtra/3ec1c4abde539b3587265577e5c3dfe94d2f1b30/libraries/loader.lua",
+				true
+			)
+			if data ~= nil then
+				timedFunction(function()
+					if not isfolder("voidware_libraries") then
+						makefolder("voidware_libraries")
+					end
+					writefile("voidware_libraries/loader.lua", data)
+				end, 1)
+			end
+			return loadstring(data)()
+		end,
+		5,
+		function(suc, err)
+			return suc and err
+				or timedFunction(
+					function()
+						if not isfolder("voidware_libraries") then
+							makefolder("voidware_libraries")
+						end
+						if not isfile("voidware_libraries/loader.lua") then
+							error("loader file missing!")
+							return
+						end
+						return loadstring(readfile("voidware_libraries/loader.lua"))()
+					end,
+					5,
+					function(suc, err)
+						return suc and err or __def_table
+					end
+				)
+		end
+	)
+loaderFile.Colors.Gradient = {
+	ColorSequenceKeypoint.new(0, Color3.fromHex("#ffd6e8")),
+	ColorSequenceKeypoint.new(0.5, Color3.fromHex("#ff8fab")),
+	ColorSequenceKeypoint.new(1, Color3.fromHex("#ff477e")),
 }
-
---======================================================
--- STATE
---======================================================
-
-local Settings = {
-    KidESP = false,
-    ChestESP = false,
-    Flight = false,
-    Compact = false
-}
-
-local MenuOpen = true
-local Connections = {}
-
---======================================================
--- HELPERS
---======================================================
-
-local function Create(className, properties, parent)
-    local object = Instance.new(className)
-
-    for key, value in pairs(properties) do
-        object[key] = value
-    end
-
-    object.Parent = parent
-    return object
-end
-
-local function Round(object, radius)
-    Create("UICorner", {
-        CornerRadius = UDim.new(0, radius)
-    }, object)
-end
-
-local function Stroke(object, color, transparency)
-    return Create("UIStroke", {
-        Color = color,
-        Thickness = 1,
-        Transparency = transparency or 0
-    }, object)
-end
-
-local function Tween(object, properties, duration)
-    local animation = TweenService:Create(
-        object,
-        TweenInfo.new(
-            duration or 0.18,
-            Enum.EasingStyle.Quart,
-            Enum.EasingDirection.Out
-        ),
-        properties
-    )
-
-    animation:Play()
-    return animation
-end
-
---======================================================
--- SCREEN GUI
---======================================================
-
-local Gui = Create("ScreenGui", {
-    Name = "RobloxHax",
-    ResetOnSpawn = false,
-    IgnoreGuiInset = true,
-    ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-}, PlayerGui)
-
---======================================================
--- MAIN WINDOW
---======================================================
-
-local Main = Create("Frame", {
-    Name = "MainWindow",
-    Size = UDim2.fromOffset(350, 430),
-    Position = UDim2.new(0.5, -175, 0.5, -215),
-    BackgroundColor3 = Theme.Background,
-    BorderSizePixel = 0,
-    ClipsDescendants = true
-}, Gui)
-
-Round(Main, 13)
-Stroke(Main, Theme.Border, 0.15)
-
--- Accent strip
-local Accent = Create("Frame", {
-    Size = UDim2.new(1, 0, 0, 3),
-    BackgroundColor3 = Theme.Purple,
-    BorderSizePixel = 0
-}, Main)
-
---======================================================
--- HEADER
---======================================================
-
-local Header = Create("Frame", {
-    Size = UDim2.new(1, 0, 0, 76),
-    Position = UDim2.fromOffset(0, 3),
-    BackgroundColor3 = Theme.Surface,
-    BorderSizePixel = 0
-}, Main)
-
-local Logo = Create("Frame", {
-    Size = UDim2.fromOffset(43, 43),
-    Position = UDim2.fromOffset(15, 15),
-    BackgroundColor3 = Theme.PurpleDark,
-    BorderSizePixel = 0
-}, Header)
-
-Round(Logo, 10)
-
-Create("TextLabel", {
-    Size = UDim2.fromScale(1, 1),
-    BackgroundTransparency = 1,
-    Text = "RH",
-    TextColor3 = Theme.White,
-    Font = Enum.Font.GothamBlack,
-    TextSize = 17
-}, Logo)
-
-Create("TextLabel", {
-    Size = UDim2.new(1, -100, 0, 25),
-    Position = UDim2.fromOffset(68, 14),
-    BackgroundTransparency = 1,
-    Text = BRAND.Name,
-    TextColor3 = Theme.White,
-    Font = Enum.Font.GothamBlack,
-    TextSize = 18,
-    TextXAlignment = Enum.TextXAlignment.Left
-}, Header)
-
-Create("TextLabel", {
-    Size = UDim2.new(1, -100, 0, 18),
-    Position = UDim2.fromOffset(69, 39),
-    BackgroundTransparency = 1,
-    Text = BRAND.Subtitle,
-    TextColor3 = Theme.Muted,
-    Font = Enum.Font.GothamMedium,
-    TextSize = 9,
-    TextXAlignment = Enum.TextXAlignment.Left
-}, Header)
-
-local Close = Create("TextButton", {
-    Size = UDim2.fromOffset(30, 30),
-    Position = UDim2.new(1, -43, 0, 17),
-    BackgroundColor3 = Theme.Surface2,
-    Text = "×",
-    TextColor3 = Theme.Muted,
-    Font = Enum.Font.GothamBold,
-    TextSize = 20,
-    BorderSizePixel = 0
-}, Header)
-
-Round(Close, 8)
-
---======================================================
--- STATUS CARD
---======================================================
-
-local Status = Create("Frame", {
-    Size = UDim2.new(1, -30, 0, 55),
-    Position = UDim2.fromOffset(15, 91),
-    BackgroundColor3 = Theme.Surface,
-    BorderSizePixel = 0
-}, Main)
-
-Round(Status, 9)
-Stroke(Status, Theme.Border, 0.4)
-
-local StatusDot = Create("Frame", {
-    Size = UDim2.fromOffset(8, 8),
-    Position = UDim2.fromOffset(13, 17),
-    BackgroundColor3 = Theme.Green,
-    BorderSizePixel = 0
-}, Status)
-
-Round(StatusDot, 10)
-
-Create("TextLabel", {
-    Size = UDim2.new(1, -40, 0, 18),
-    Position = UDim2.fromOffset(30, 8),
-    BackgroundTransparency = 1,
-    Text = "INTERFACE INITIALIZED",
-    TextColor3 = Theme.White,
-    Font = Enum.Font.GothamBold,
-    TextSize = 11,
-    TextXAlignment = Enum.TextXAlignment.Left
-}, Status)
-
-Create("TextLabel", {
-    Size = UDim2.new(1, -40, 0, 16),
-    Position = UDim2.fromOffset(30, 27),
-    BackgroundTransparency = 1,
-    Text = "Roblox-Hax  •  Version " .. BRAND.Version,
-    TextColor3 = Theme.Muted,
-    Font = Enum.Font.Gotham,
-    TextSize = 10,
-    TextXAlignment = Enum.TextXAlignment.Left
-}, Status)
-
---======================================================
--- SECTION LABEL
---======================================================
-
-Create("TextLabel", {
-    Size = UDim2.new(1, -30, 0, 20),
-    Position = UDim2.fromOffset(15, 158),
-    BackgroundTransparency = 1,
-    Text = "FEATURE MODULES",
-    TextColor3 = Theme.Muted,
-    Font = Enum.Font.GothamBold,
-    TextSize = 10,
-    TextXAlignment = Enum.TextXAlignment.Left
-}, Main)
-
---======================================================
--- MODULE BUTTONS
---======================================================
-
-local Container = Create("Frame", {
-    Size = UDim2.new(1, -30, 0, 180),
-    Position = UDim2.fromOffset(15, 184),
-    BackgroundTransparency = 1
-}, Main)
-
-local Layout = Create("UIListLayout", {
-    Padding = UDim.new(0, 8),
-    SortOrder = Enum.SortOrder.LayoutOrder
-}, Container)
-
-local function CreateModule(title, description, setting)
-    local Card = Create("Frame", {
-        Size = UDim2.new(1, 0, 0, 39),
-        BackgroundColor3 = Theme.Surface,
-        BorderSizePixel = 0
-    }, Container)
-
-    Round(Card, 8)
-    Stroke(Card, Theme.Border, 0.65)
-
-    Create("TextLabel", {
-        Size = UDim2.new(1, -85, 0, 17),
-        Position = UDim2.fromOffset(11, 3),
-        BackgroundTransparency = 1,
-        Text = title,
-        TextColor3 = Theme.White,
-        Font = Enum.Font.GothamBold,
-        TextSize = 11,
-        TextXAlignment = Enum.TextXAlignment.Left
-    }, Card)
-
-    Create("TextLabel", {
-        Size = UDim2.new(1, -85, 0, 13),
-        Position = UDim2.fromOffset(11, 21),
-        BackgroundTransparency = 1,
-        Text = description,
-        TextColor3 = Theme.Muted,
-        Font = Enum.Font.Gotham,
-        TextSize = 9,
-        TextXAlignment = Enum.TextXAlignment.Left
-    }, Card)
-
-    local Toggle = Create("TextButton", {
-        Size = UDim2.fromOffset(39, 21),
-        Position = UDim2.new(1, -51, 0.5, -10),
-        BackgroundColor3 = Theme.Surface2,
-        Text = "",
-        AutoButtonColor = false,
-        BorderSizePixel = 0
-    }, Card)
-
-    Round(Toggle, 20)
-
-    local Knob = Create("Frame", {
-        Size = UDim2.fromOffset(15, 15),
-        Position = UDim2.fromOffset(3, 3),
-        BackgroundColor3 = Theme.Muted,
-        BorderSizePixel = 0
-    }, Toggle)
-
-    Round(Knob, 20)
-
-    local function Update()
-        local enabled = Settings[setting]
-
-        Tween(Toggle, {
-            BackgroundColor3 = enabled
-                and Theme.PurpleDark
-                or Theme.Surface2
-        })
-
-        Tween(Knob, {
-            Position = enabled
-                and UDim2.fromOffset(21, 3)
-                or UDim2.fromOffset(3, 3),
-
-            BackgroundColor3 = enabled
-                and Theme.White
-                or Theme.Muted
-        })
-    end
-
-    Toggle.Activated:Connect(function()
-        Settings[setting] = not Settings[setting]
-        Update()
-
-        print(
-            "[ROBLOX-HAX] "
-            .. title
-            .. ": "
-            .. (Settings[setting] and "ON" or "OFF")
-        )
-    end)
-
-    Update()
-    return Card
-end
-
-CreateModule(
-    "Kid ESP",
-    "Visual markers for tagged game objects",
-    "KidESP"
-)
-
-CreateModule(
-    "Chest ESP",
-    "Visual markers for tagged game objects",
-    "ChestESP"
-)
-
-CreateModule(
-    "Flight",
-    "Flight module setting",
-    "Flight"
-)
-
---======================================================
--- FOOTER
---======================================================
-
-local Footer = Create("Frame", {
-    Size = UDim2.new(1, -30, 0, 40),
-    Position = UDim2.new(0, 15, 1, -53),
-    BackgroundColor3 = Theme.Surface,
-    BorderSizePixel = 0
-}, Main)
-
-Round(Footer, 8)
-
-Create("TextLabel", {
-    Size = UDim2.new(1, -20, 1, 0),
-    Position = UDim2.fromOffset(10, 0),
-    BackgroundTransparency = 1,
-    Text = "ROBLOX-HAX  /  BUILT DIFFERENT",
-    TextColor3 = Theme.PurpleGlow,
-    Font = Enum.Font.GothamBold,
-    TextSize = 9
-}, Footer)
-
---======================================================
--- FLOATING LAUNCHER
---======================================================
-
-local Launcher = Create("TextButton", {
-    Size = UDim2.fromOffset(54, 54),
-    Position = UDim2.new(1, -75, 0.5, -27),
-    BackgroundColor3 = Theme.PurpleDark,
-    Text = "RH",
-    TextColor3 = Theme.White,
-    TextSize = 17,
-    Font = Enum.Font.GothamBlack,
-    BorderSizePixel = 0,
-    AutoButtonColor = false
-}, Gui)
-
-Round(Launcher, 18)
-Stroke(Launcher, Theme.PurpleGlow, 0.25)
-
-Launcher.Activated:Connect(function()
-    MenuOpen = not MenuOpen
-
-    Tween(Main, {
-        Size = MenuOpen
-            and UDim2.fromOffset(350, 430)
-            or UDim2.fromOffset(0, 0)
-    }, 0.2)
-
-    Main.Visible = true
-
-    if not MenuOpen then
-        task.delay(0.22, function()
-            if not MenuOpen then
-                Main.Visible = false
-            end
-        end)
-    end
+local stitle = "Voidware"
+local sicon = nil
+pcall(function()
+	if tostring(shared.VOIDWARE_SCRIPT_TYPE) == "99_NIGHTS_7Z" then
+		loaderFile.Colors.Gradient = {
+			ColorSequenceKeypoint.new(0, Color3.fromHex("#e879f9")),
+			ColorSequenceKeypoint.new(0.5, Color3.fromHex("#c026d3")),
+			ColorSequenceKeypoint.new(1, Color3.fromHex("#7b2fff")),
+		}
+		stitle = "Pedrin Hub"
+		sicon = "rbxassetid://112092059649589"
+	end
 end)
-
-Close.Activated:Connect(function()
-    MenuOpen = false
-    Main.Visible = false
+local loader = loaderFile:Loader(sicon)
+shared.ACTIVE_LOADER = loader
+loader:Connect(function(res)
+	if shared.VoidDev then
+		warn(`LOADER RESULT: {tostring(res)}`)
+	end
+	shared.ACTIVE_LOADER = nil
 end)
+loader:Update("Booting Up...", 0)
+loader:Update("Fetching Game Data...", 10)
 
---======================================================
--- WINDOW DRAGGING
---======================================================
-
-local Dragging = false
-local DragInput
-local DragStart
-local StartPosition
-
-Header.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1
-        or input.UserInputType == Enum.UserInputType.Touch then
-
-        Dragging = true
-        DragStart = input.Position
-        StartPosition = Main.Position
-    end
-end)
-
-Header.InputChanged:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseMovement
-        or input.UserInputType == Enum.UserInputType.Touch then
-
-        DragInput = input
-    end
-end)
-
-UIS.InputChanged:Connect(function(input)
-    if Dragging and input == DragInput then
-        local delta = input.Position - DragStart
-
-        Main.Position = UDim2.new(
-            StartPosition.X.Scale,
-            StartPosition.X.Offset + delta.X,
-            StartPosition.Y.Scale,
-            StartPosition.Y.Offset + delta.Y
-        )
-    end
-end)
-
-UIS.InputEnded:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1
-        or input.UserInputType == Enum.UserInputType.Touch then
-
-        Dragging = false
-    end
-end)
-
---======================================================
--- RESPONSIVE MOBILE SIZE
---======================================================
-
-local function UpdateResponsive()
-    local viewport = workspace.CurrentCamera.ViewportSize
-
-    if viewport.X < 500 then
-        Main.Size = UDim2.new(0.9, 0, 0, 430)
-        Main.Position = UDim2.new(0.05, 0, 0.5, -215)
-    else
-        Main.Size = UDim2.fromOffset(350, 430)
-        Main.Position = UDim2.new(0.5, -175, 0.5, -215)
-    end
+if data and data.staging and not shared.VoidDev then
+	data = nil
 end
-
-UpdateResponsive()
-
-workspace.CurrentCamera:GetPropertyChangedSignal(
-    "ViewportSize"
-):Connect(UpdateResponsive)
-
-print("[ROBLOX-HAX] " .. BRAND.Name .. " v" .. BRAND.Version .. " initialized.")
+if not data then
+	loader:Abort(`Unsupported game :c`)
+	game:GetService("StarterGui"):SetCore("SendNotification", {
+		Title = stitle .. " | Loader",
+		Text = "Unsupported game :c",
+		Duration = 15,
+	})
+	return
+else
+	game:GetService("StarterGui"):SetCore("SendNotification", {
+		Title = stitle .. " | Loader",
+		Text = "Loading for " .. tostring(data.title) .. "...",
+		Duration = 15,
+	})
+	loader:Update(`Preparing {tostring(stitle)} {tostring(data.title)}...`, 40)
+	local res, err
+	if shared.VoidDev and data.dev ~= nil and pcall(function()
+		return isfile(data.dev)
+	end) then
+		res, err = loadstring(readfile(data.dev))
+	else
+		res, err = loadstring(game:HttpGet(data.script, true))
+	end
+	if type(res) ~= "function" then
+		game:GetService("StarterGui"):SetCore("SendNotification", {
+			Title = stitle .. " Loading Error",
+			Text = tostring(res),
+			Duration = 15,
+		})
+		loader:Abort(`Loading Failed {tostring(err)} :c \n Please try again later\n`)
+		task.delay(0.5, function()
+			if shared.VoidDev then
+				return
+			end
+			game:GetService("StarterGui"):SetCore("SendNotification", {
+				Title = stitle .. " Loading Error",
+				Text = "Please report this issue to erchodev#0 \n or in discord.gg/voidware",
+				Duration = 15,
+			})
+		end)
+	else
+		loader:Update(`Loading {tostring(stitle)}...`, 60)
+		local suc, err = pcall(res)
+		if not suc then
+			loader:Abort(`Main Loading Error {tostring(err)} :c \n Please try again later\n`)
+			game:GetService("StarterGui"):SetCore("SendNotification", {
+				Title = stitle .. " Main Error",
+				Text = tostring(err),
+				Duration = 15,
+			})
+			task.delay(0.5, function()
+				if shared.VoidDev then
+					return
+				end
+				game:GetService("StarterGui"):SetCore("SendNotification", {
+					Title = stitle .. " Main Error",
+					Text = "Please report this issue to erchodev#0 \n or in discord.gg/voidware",
+					Duration = 15,
+				})
+			end)
+		else
+			loader:Update(`Finishing Up...`, 80)
+			shared.ACTIVE_LOADER = nil
+			loader:Update(`Successfully loaded {tostring(stitle)} {tostring(data.title)} :D`, 100)
+			task.delay(0.5, function()
+				pcall(function()
+					loader:Destroy()
+				end)
+			end)
+		end
+	end
+end
